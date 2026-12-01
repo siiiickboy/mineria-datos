@@ -25,6 +25,9 @@ os.makedirs(CARPETA_SUBIDAS, exist_ok=True)
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "cambiar-clave")
+app.json.sort_keys = False
+# Jinja fuerza sort_keys=True en el filtro tojson; se desactiva para conservar el orden de columnas (dashboard)
+app.jinja_env.policies["json.dumps_kwargs"] = {"sort_keys": False}
 app.config["MAX_CONTENT_LENGTH"] = TAMANO_MAXIMO_MB * 1024 * 1024
 
 
